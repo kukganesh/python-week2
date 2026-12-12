@@ -40,15 +40,25 @@ I keep a tracker of every problem, with the pattern, the date and the next redo.
 
 ## What I learned
 
-- _Write 3 or 4 points in your own words. For example: what a status code tells the client, why each request gets its own connection, what you got wrong and fixed._
+- A status code tells the client what happened: 201 for created, 400 for bad input I checked myself, 404 when the id doesn't exist, and 422 when Pydantic rejects the body.
+- Each request opens its own database connection and closes it in `finally`. FastAPI handles requests in different threads, and `finally` closes the connection even when an error is raised.
+- Never build SQL with f-strings. Use `?` placeholders, so user input can't change the query.
+- Validate each input on its own. A single combined check with `or` let `amount=0` through.
+- A sliding window is a loop with two moving ends. For the longest window, shrink until it's valid and then record. For the shortest, record while it's valid, then shrink.
+- A prefix sum plus a hashmap can count subarrays in O(n), by looking up `prefix - k` before recording the current prefix.
 
 ## What went wrong
 
-- _Pick one or two real mistakes from this week, such as the `or` check that let `amount=0` through, or the tracked `.db` file._
+- The `.db` file was already committed when I added `*.db` to `.gitignore`, and `.gitignore` doesn't untrack a file git already has. I fixed it with `git rm --cached -f`, using the path from the repo root.
+- My PATCH check used `or`, so `amount=0` got through. I split it into separate checks that each raise their own error.
+- On #438 I compared windows by summing letter ids, which collides (`"bbb"` and `"abc"` match). I rewrote it with letter counts.
 
 ## Next week
 
-- _Fill in from the roadmap._
+- Add JWT authentication to the expense API, plus more input validation and error handling.
+- Write basic pytest tests for the API, and learn Docker basics.
+- Connect a small React frontend to the live API (left over from Week 2), and try PostgreSQL.
+- DSA: linked lists and more binary search.
 
 ## Folders
 
